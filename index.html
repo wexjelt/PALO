@@ -3,84 +3,497 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Benim GitHub Web Sitem</title>
+    <title>Benim Gelişmiş Portfolyom</title>
+    <!-- Google Fonts & FontAwesome İkonları -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        /* Modern ve minimalist CSS Tasarımı */
+        /* CSS Değişkenleri (Tema Yönetimi Kolaylığı İçin) */
+        :root {
+            --bg-color: #f8fafc;
+            --container-bg: #ffffff;
+            --text-color: #1e293b;
+            --text-muted: #64748b;
+            --primary-color: #3b82f6;
+            --primary-hover: #2563eb;
+            --border-color: #e2e8f0;
+            --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        /* Karanlık Tema Değişkenleri */
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --container-bg: #1e293b;
+            --text-color: #f1f5f9;
+            --text-muted: #94a3b8;
+            --primary-color: #60a5fa;
+            --primary-hover: #3b82f6;
+            --border-color: #334155;
+            --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.5);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Poppins', sans-serif;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
         }
 
         body {
-            background-color: #f4f7f6;
-            color: #333;
+            background-color: var(--bg-color);
+            color: var(--text-color);
             line-height: 1.6;
         }
 
+        /* Navbar & Tema Değiştirici */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: var(--container-bg);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--bg-color);
+        }
+
+        /* Hero / Tanıtım Alanı */
         header {
-            background: linear-gradient(135deg, #2c3e50, #3498db);
-            color: white;
-            padding: 100px 20px;
             text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
         }
 
         header h1 {
-            font-size: 3rem;
-            margin-bottom: 10px;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
         }
 
         header p {
             font-size: 1.2rem;
             opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 25px auto;
         }
 
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: transform 0.2s;
+            display: inline-block;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+        }
+
+        /* İçerik Düzeni */
         .container {
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 0 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px 60px 20px;
         }
 
         section {
-            background: white;
-            padding: 30px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            background: var(--container-bg);
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
         }
 
         h2 {
-            color: #2c3e50;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 5px;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            position: relative;
+            padding-bottom: 8px;
         }
 
-        .btn {
-            display: inline-block;
-            background: #3498db;
-            color: white;
-            padding: 10px 20px;
-            text-decoration: none;
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /* Yetenekler (Skills) Stili */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--bg-color);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .skill-name {
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .skill-bar-bg {
+            background: var(--border-color);
+            height: 10px;
             border-radius: 5px;
-            margin-top: 15px;
-            transition: background 0.3s ease;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            background: var(--primary-color);
+            height: 100%;
+            border-radius: 5px;
+            width: 0%; /* JS ile doldurulacak */
+            transition: width 1s ease-in-out;
+        }
+
+        /* Projeler & Filtreleme */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .filter-btn {
+            background: var(--bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 20px;
             cursor: pointer;
-            border: none;
+            font-weight: 500;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background: var(--bg-color);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-img {
+            height: 160px;
+            background: linear-gradient(135deg, #475569, #1e293b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .project-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        /* İletişim Formu */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border-radius: 8px;
             font-size: 1rem;
         }
 
-        .btn:hover {
-            background: #2980b9;
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .btn-submit {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-hover);
         }
 
         footer {
             text-align: center;
-            padding: 20px;
-            color: #7f8c8d;
-            font-size: 0.9rem;
+            padding: 30px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            background: var(--container-bg);
+        }
+
+        /* Animasyon Girişi */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate {
+            animation: fadeIn 0.6s ease-out forwards;
         }
     </style>
 </head>
 <body>
+
+    <!-- Navigasyon Barı -->
+    <nav>
+        <div class="logo"><i class="fa-solid fa-code"></i> Portfolyom</div>
+        <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()" title="Temayı Değiştir">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </nav>
+
+    <!-- Hero / Başlık Alanı -->
+    <header>
+        <h1 class="animate">Merhaba, Ben Bir Yazılımcıyım!</h1>
+        <p class="animate" style="animation-delay: 0.1s;">Web teknolojileri üzerine çalışan, öğrenmeyi ve üretmeyi seven bir geliştiricinin dünyasına hoş geldiniz.</p>
+        <div class="social-links animate" style="animation-delay: 0.2s;">
+            <a href="https://github.com" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://linkedin.com" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://twitter.com" target="_blank" title="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="mailto:info@example.com" title="E-Posta"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Hakkımda Bölümü -->
+        <section id="about" class="animate" style="animation-delay: 0.3s;">
+            <h2>Hakkımda</h2>
+            <p>GitHub Pages üzerinde yayınlanan bu modern web sitesiyle projelerimi ve öğrendiklerimi paylaşıyorum. HTML, CSS ve modern Javascript mimarileri üzerine yoğunlaşarak kullanıcı dostu arayüzler tasarlıyor, her geçen gün yeni bir teknoloji öğreniyorum.</p>
+        </section>
+
+        <!-- Yetenekler Bölümü -->
+        <section id="skills" class="animate" style="animation-delay: 0.4s;">
+            <h2>Yeteneklerim</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-name"><span>HTML5 & CSS3</span><span>90%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 90%;"></div></div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-name"><span>JavaScript</span><span>80%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 80%;"></div></div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-name"><span>React & Vue</span><span>70%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 70%;"></div></div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-name"><span>Git & GitHub</span><span>85%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 85%;"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filtrelenebilir Projeler Bölümü -->
+        <section id="projects" class="animate" style="animation-delay: 0.5s;">
+            <h2>Projelerim</h2>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterProjects('all')">Hepsi</button>
+                <button class="filter-btn" onclick="filterProjects('web')">Web</button>
+                <button class="filter-btn" onclick="filterProjects('mobil')">Mobil</button>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Proje 1 -->
+                <div class="project-card" data-category="web">
+                    <div class="project-img" style="background: linear-gradient(135deg, #ff6b6b, #ff8e53);"><i class="fa-solid fa-store"></i></div>
+                    <div class="project-info">
+                        <h3 class="project-title">E-Ticaret Sitesi</h3>
+                        <p class="project-desc">HTML, CSS ve JavaScript kullanılarak tasarlanmış, tamamen duyarlı (responsive) bir sanal mağaza arayüzü.</p>
+                        <a href="https://github.com" class="filter-btn" style="display:inline-block; text-align:center; text-decoration:none;">Kodu İncele</a>
+                    </div>
+                </div>
+                <!-- Proje 2 -->
+                <div class="project-card" data-category="mobil">
+                    <div class="project-img" style="background: linear-gradient(135deg, #4facfe, #00f2fe);"><i class="fa-solid fa-cloud-sun"></i></div>
+                    <div class="project-info">
+                        <h3 class="project-title">Hava Durumu Uygulaması</h3>
+                        <p class="project-desc">Canlı hava durumu API'si entegrasyonu ile çalışan, her ekran boyutuna uygun mobil öncelikli uygulama.</p>
+                        <a href="https://github.com" class="filter-btn" style="display:inline-block; text-align:center; text-decoration:none;">Kodu İncele</a>
+                    </div>
+                </div>
+                <!-- Proje 3 -->
+                <div class="project-card" data-category="web">
+                    <div class="project-img" style="background: linear-gradient(135deg, #b184f4, #ee64ff);"><i class="fa-solid fa-list-check"></i></div>
+                    <div class="project-info">
+                        <h3 class="project-title">Görev Yönetim Paneli</h3>
+                        <p class="project-desc">Yapılacaklar listesini sürükle-bırak yöntemiyle düzenlemeyi sağlayan interaktif kanban tahtası uygulaması.</p>
+                        <a href="https://github.com" class="filter-btn" style="display:inline-block; text-align:center; text-decoration:none;">Kodu İncele</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- İletişim Bölümü -->
+        <section id="contact" class="animate" style="animation-delay: 0.6s;">
+            <h2>Benimle İletişime Geçin</h2>
+            <form onsubmit="handleContactSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Adınız Soyadınız</label>
+                    <input type="text" id="name" class="form-control" placeholder="Örn: Ahmet Yılmaz" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-Posta Adresiniz</label>
+                    <input type="email" id="email" class="form-control" placeholder="Örn: ahmet@mail.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Mesajınız</label>
+                    <textarea id="message" rows="5" class="form-control" placeholder="Bana bir mesaj bırakın..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <i class="fa-solid fa-paper-plane"></i> Gönder
+                </button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Sayfa Alt Bilgisi -->
+    <footer>
+        <p>© 2026 - Modern Portfolyom | GitHub Pages ile Canlıda 🚀</p>
+    </footer>
+
+    <script>
+        // Tema değiştirme fonksiyonu (Karanlık / Aydınlık Mod)
+        function toggleTheme() {
+            const body = document.body;
+            const themeBtn = document.getElementById('theme-btn');
+            
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                themeBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Sayfa yüklendiğinde kullanıcının tarayıcı tercihini hatırla
+        window.onload = function() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeBtn = document.getElementById('theme-btn');
+            if (savedTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+                themeBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+            }
+        };
+
+        // Proje filtreleme fonksiyonu
+        function filterProjects(category) {
+            // Aktif buton rengini değiştir
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // İletişim formu gönderim simülasyonu
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            alert(`Teşekkürler ${name}! Mesajınız başarılı bir şekilde (simüle edilerek) gönderildi. ✨`);
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
