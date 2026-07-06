@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benim Sitem</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#1f2937;
+    color:white;
+    text-align:center;
+    margin-top:100px;
+}
+button{
+    padding:12px 24px;
+    border:none;
+    border-radius:8px;
+    background:#3b82f6;
+    color:white;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>Merhaba! 👋</h1>
+<p>Bu benim ücretsiz deneme sitem.</p>
+
+<button onclick="alert('Hoş geldin!')">
+Tıkla
+</button>
+
+</body>
+</html>
